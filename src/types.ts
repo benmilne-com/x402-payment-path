@@ -49,7 +49,7 @@ export interface PaymentPathConfig {
 export interface AcceptedAsset {
   /** Token contract address, e.g. "0x833589f..." or Solana mint address. */
   asset: string;
-  /** Network short name matching the x402 SDK, e.g. "base", "solana", "radius". */
+  /** Network short name matching the x402 SDK, e.g. "base", "solana". */
   network: string;
   /** Facilitator URL for verify and settle, e.g. "https://x402.stablecoin.xyz". */
   facilitatorUrl: string;
