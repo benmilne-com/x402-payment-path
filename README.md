@@ -77,14 +77,14 @@ npm install x402-payment-path
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `asset` | `string` | Yes | Token contract address |
-| `network` | `string` | Yes | Network short name: `"base"`, `"solana"`, `"radius"` |
+| `network` | `string` | Yes | Network short name: `"base"`, `"solana"` |
 | `facilitatorUrl` | `string` | Yes | Facilitator endpoint |
 | `payTo` | `string` | No | Per-asset wallet override (e.g. Solana address) |
 | `decimals` | `number` | No | Token decimals for price conversion (default: 6) |
 | `facilitatorAddress` | `string` | No | On-chain facilitator signer address |
 | `extra` | `object` | No | Token metadata, e.g. `{ name: "Stable Coin" }` |
 
-**Important:** The `network` field uses short names (`"base"`, `"solana"`, `"radius"`), not CAIP-2 identifiers. The `asset` field must be the token contract address, not a human-readable name.
+**Important:** The `network` field uses short names (`"base"`, `"solana"`), not CAIP-2 identifiers. The `asset` field must be the token contract address, not a human-readable name.
 
 ### Network reference
 
@@ -92,7 +92,6 @@ npm install x402-payment-path
 |---|---|---|
 | Base | `"base"` | SBC: `0xfdcC3dd6671eaB0709A4C0f3F53De9a333d80798` (18 decimals) |
 | Solana | `"solana"` | SBC: `DBAzBUXaLj1qANCseUPZz4sp9F8d2sc78C4vKjhbTGMA` (9 decimals) |
-| Radius | `"radius"` | SBC: `0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb` (6 decimals) |
 
 ### `FieldSchema`
 
@@ -159,7 +158,7 @@ Accept SBC on both Base (EVM) and Solana with separate wallet addresses:
 
 Facilitators verify payment signatures and settle transactions on-chain. They pay the gas.
 
-The default facilitator is [`x402.stablecoin.xyz`](https://x402.stablecoin.xyz) — keyless, free, supports SBC on Base, Solana, and Radius.
+The default facilitator is [`x402.stablecoin.xyz`](https://x402.stablecoin.xyz) — keyless, free, supports SBC on Base and Solana.
 
 **Note:** The `x402.stablecoin.xyz` facilitator on Base uses SBC-style ERC-2612 permits. USDC on Base uses a different signing scheme (`transferWithAuthorization`) and is not currently supported through this facilitator. For USDC, use the Coinbase or community facilitators documented in [docs/ASSETS.md](docs/ASSETS.md).
 

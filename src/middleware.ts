@@ -251,8 +251,6 @@ function buildSingleRequirement(
 const NETWORK_TO_CAIP2: Record<string, string> = {
   base: "eip155:8453",
   "base-sepolia": "eip155:84532",
-  radius: "eip155:723487",
-  "radius-testnet": "eip155:72344",
   solana: "solana:mainnet-beta",
   "solana-devnet": "solana:devnet",
 };

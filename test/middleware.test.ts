@@ -708,6 +708,36 @@ describe("paymentPath", () => {
     assert.ok(json.error.includes("Settlement failed"));
   });
 
+  // --- Radius removal (v0.4.0) ---
+
+  it("returns 402 (no match) when payment uses radius network", async () => {
+    const payment = encodePayment({ network: "eip155:723487", scheme: "exact" });
+    mockFacilitator();
+
+    const req = makeRequest({
+      body: { sender: "agent", body: "hello" },
+      paymentSignature: payment,
+    });
+    const res = await paymentPath(req, BASE_CONFIG);
+
+    assert.equal(res.status, 402, "radius CAIP-2 should not match any accepted asset");
+    const json = await res.json();
+    assert.equal(json.message, "Payment required");
+  });
+
+  it("returns 402 (no match) when payment uses radius short name", async () => {
+    const payment = encodePayment({ network: "radius", scheme: "exact" });
+    mockFacilitator();
+
+    const req = makeRequest({
+      body: { sender: "agent", body: "hello" },
+      paymentSignature: payment,
+    });
+    const res = await paymentPath(req, BASE_CONFIG);
+
+    assert.equal(res.status, 402, "radius short name should not match any accepted asset");
+  });
+
   // --- Price parsing ---
 
   it("converts price to atomic units in payment requirements", async () => {

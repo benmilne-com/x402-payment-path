@@ -10,7 +10,6 @@ Operated by [Stablecoin Inc.](https://stablecoin.xyz) Keyless — no signup, no 
 |---|---|---|---|---|---|
 | SBC | Base | `base` | `0xfdcC3dd6671eaB0709A4C0f3F53De9a333d80798` | 18 | `0xdeE710bB6a3b652C35B5cB74E7bdb03EE1F641E6` |
 | SBC | Base Sepolia | `base-sepolia` | `0xf9FB20B8E097904f0aB7d12e9DbeE88f2dcd0F16` | 6 | `0xdeE710bB6a3b652C35B5cB74E7bdb03EE1F641E6` |
-| SBC | Radius | `radius` | `0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb` | 6 | `0xdeE710bB6a3b652C35B5cB74E7bdb03EE1F641E6` |
 | SBC | Solana | `solana` | `DBAzBUXaLj1qANCseUPZz4sp9F8d2sc78C4vKjhbTGMA` | 9 | `2mSjKVjzRGXcipq3DdJCijbepugfNSJCN1yVN2tgdw5K` |
 
 ### Usage
